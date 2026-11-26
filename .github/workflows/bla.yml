@@ -1,0 +1,29 @@
+
+# =================================
+# PC VIRTUAL - WINDOWS + ANYDESK
+# =================================
+
+# Verificar administrador
+if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Host "Execute o PowerShell como administrador."
+    exit
+}
+
+# Criar pasta
+New-Item -ItemType Directory -Force -Path "C:\PC-Virtual"
+
+# Baixar AnyDesk oficial
+$url = "https://download.anydesk.com/AnyDesk.exe"
+$file = "C:\PC-Virtual\AnyDesk.exe"
+
+Invoke-WebRequest -Uri $url -OutFile $file
+
+# Instalar AnyDesk
+Start-Process -FilePath $file -ArgumentList "--install C:\Program Files (x86)\AnyDesk --start-with-win" -Wait
+
+# Iniciar AnyDesk
+Start-Service -Name "AnyDesk" -ErrorAction SilentlyContinue
+Start-Process "C:\Program Files (x86)\AnyDesk\AnyDesk.exe"
+
+Write-Host "Instalacao do AnyDesk concluida!"
+Write-Host "Abra o AnyDesk e confira seu ID."
